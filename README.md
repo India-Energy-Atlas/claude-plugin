@@ -4,7 +4,7 @@
 
 Read-only public data on India's electricity grid, in Claude. Ask about state electricity demand, Grid-India Power Supply Position, grid frequency, fuel mix, carbon intensity, demand forecasts, Indian Energy Exchange (IEX) day-ahead prices, open-access charges, or early-stage Data Centre site screening in India. Answers keep the source, timestamp, unit and coverage from the data, and modelled values are labelled as modelled.
 
-No account, key or sign-in is needed.
+The grid data plugin works without an account. [VoltLab](#voltlab) is an optional, separate installation for power electronics.
 
 Published by India Energy Atlas Private Limited, operator of [energymap.in](https://www.energymap.in).
 
@@ -41,7 +41,24 @@ Or add only the connector:
 claude mcp add --transport http india-energy-atlas https://api.energymap.in/mcp/public
 ```
 
-## Data and privacy
+## VoltLab
+
+Use the [VoltLab](https://www.energymap.in/voltlab) plugin for converter transients, two to six point sweeps, three-grid comparisons, PMSM operating points and loss estimates. The optional India workflow covers CTUIL case selection and recovery screening.
+
+In a current version of Claude Code, run the following commands. Skip the first if this marketplace is already installed.
+
+```text
+/plugin marketplace add India-Energy-Atlas/claude-plugin
+/plugin install voltlab@india-energy-atlas
+```
+
+Use a dedicated Growth or paid Enterprise key from [Atlas settings](https://www.energymap.in/settings#api-keys). Enter it in the masked plugin configuration field only. Never paste it in chat, a command or a project file. Revoke it in Atlas settings to stop access.
+
+Try “Check a 48 V to 12 V rack supply. Show startup peak, then refine the output voltage on three grids. Explain any limits.” For a drive study, ask “At 3,000 rpm, what voltage margin does my PMSM have?” Supply the motor data or ask Claude to label its illustrative inputs.
+
+The [eight VoltLab tools](https://www.energymap.in/voltlab.md) send requested arguments and the configured credential over HTTPS to the Atlas service at www.energymap.in. The service checks plan and quota with api.energymap.in. Use only circuits and traces you can share. These tools cannot save, delete or open your private projects. Native grid studies require licensed software. Results need independent engineering review.
+
+## Public grid data and privacy
 
 - **What the plugin sends.** When Claude calls a tool, the tool name and its arguments (for example a state slug, region, date, lookback period, forecast horizon, a place name, or a coordinate) go to India Energy Atlas at `api.energymap.in`. Your conversation is not sent, and the connector does not ask for your name, email, phone number, password or payment details.
 - **Third party.** The place search tool sends the place text, from India Energy Atlas's server, to Mapbox, Inc. for location search. Mapbox receives the place text and fixed search settings (India only, English, up to five results), not your IP address or any identifier.

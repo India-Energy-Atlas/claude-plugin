@@ -1,0 +1,47 @@
+{
+  "name": "voltlab",
+  "version": "1.0.0",
+  "description": "Simulate power electronics, compare switching grids and screen EV drives, rack supplies and CTUIL tests. Requires a Growth or paid Enterprise Atlas key.",
+  "author": {
+    "name": "India Energy Atlas Private Limited",
+    "email": "hello@energymap.in",
+    "url": "https://www.energymap.in"
+  },
+  "homepage": "https://www.energymap.in/voltlab",
+  "repository": "https://github.com/India-Energy-Atlas/claude-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "power-electronics",
+    "simulation",
+    "switching",
+    "converter",
+    "inverter",
+    "motor-drive",
+    "ctuil",
+    "data-centre",
+    "ev"
+  ],
+  "userConfig": {
+    "atlas_key": {
+      "type": "string",
+      "title": "Atlas API key",
+      "description": "Create a dedicated Growth or Enterprise key in Atlas settings. Use this masked field only.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "voltlab": {
+      "type": "http",
+      "url": "https://www.energymap.in/api/voltlab/mcp",
+      "headers": {
+        "X-API-Key": "${user_config.atlas_key}"
+      }
+    }
+  },
+  "supportUrl": "https://www.energymap.in/about",
+  "privacyPolicyUrl": "https://www.energymap.in/privacy",
+  "termsOfServiceUrl": "https://www.energymap.in/terms",
+  "documentationUrl": "https://www.energymap.in/voltlab.md",
+  "icon": "./.claude-plugin/icon.png"
+}

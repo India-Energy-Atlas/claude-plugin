@@ -1,6 +1,6 @@
 {
   "name": "india-energy-atlas",
-  "description": "India Energy Atlas plugins for Claude: public, read-only data on India's electricity system.",
+  "description": "India Energy Atlas plugins for Claude. Public grid data and optional VoltLab power electronics simulation.",
   "owner": {
     "name": "India Energy Atlas Private Limited",
     "email": "hello@energymap.in"
@@ -10,6 +10,11 @@
       "name": "india-energy-atlas",
       "source": "./",
       "description": "Read-only public data on India's electricity grid: demand, IEX prices, frequency, carbon intensity, forecasts and early-stage Data Centre site screens."
+    },
+    {
+      "name": "voltlab",
+      "source": "./plugins/voltlab",
+      "description": "Simulate power electronics, compare switching grids and screen EV drives, rack supplies and CTUIL tests. Requires a Growth or paid Enterprise Atlas key."
     }
   ]
 }

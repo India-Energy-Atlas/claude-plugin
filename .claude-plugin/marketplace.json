@@ -14,7 +14,7 @@
     {
       "name": "voltlab",
       "source": "./plugins/voltlab",
-      "description": "Simulate power electronics, compare switching grids and screen EV drives, rack supplies and CTUIL tests. Requires a Growth or paid Enterprise Atlas key."
+      "description": "Simulate power electronics with VoltLab. Inspect inverter waveforms, sweep DC/DC converter loads and screen CTUIL cases. Requires India Energy Atlas Analyst or above."
     }
   ]
 }

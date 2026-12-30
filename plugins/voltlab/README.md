@@ -9,9 +9,11 @@ In a current version of Claude Code, run the following commands. Skip the first 
 /plugin install voltlab@india-energy-atlas
 ```
 
-Use a dedicated Growth or paid Enterprise key from [Atlas settings](https://www.energymap.in/settings#api-keys). Enter it in the masked plugin configuration field only. Never paste it in chat, a command or a project file. Revoke it in Atlas settings to stop access.
+VoltLab requires Analyst or above. Free accounts can view the [public tour](https://www.energymap.in/voltlab?demo=1). Use a dedicated API key from [Atlas settings](https://www.energymap.in/settings#api-keys). Enter it in the masked plugin configuration field only. Never paste it in chat, a command or a project file. Revoke it in Atlas settings to stop access.
 
-Try “Check a 48 V to 12 V rack supply. Show startup peak, then refine the output voltage on three grids. Explain any limits.” For a drive study, ask “At 3,000 rpm, what voltage margin does my PMSM have?” Supply the motor data or ask Claude to label its illustrative inputs.
+Try “Run dc-48-12. Compare the Vout startup peak with the 30 ms mean. Refine the time step, then sweep R1 at 1, 2 and 4 Ω. Why does lighter loading raise the peak?” For a drive study, ask “At 3,000 rpm, what voltage margin does my PMSM have?” Supply the motor data or ask Claude to label its illustrative inputs.
+
+[Explore the 48 V startup example](https://www.energymap.in/voltlab/startup). Compare three saved waveforms and download the ngspice reference deck. For two revisions, ask VoltLab to compare the original load with 4 Ω. For a constrained study, ask which of 1, 2 and 4 Ω comes closest to a 12 V mean with an absolute peak under 21 V. The reported choice applies to those candidates and the simulated window only.
 
 The [eight VoltLab tools](https://www.energymap.in/voltlab.md) send requested arguments and the configured credential over HTTPS to the Atlas service at www.energymap.in. The service checks plan and quota with api.energymap.in. Use only circuits and traces you can share. These tools cannot save, delete or open your private projects. Native grid studies require licensed software. Results need independent engineering review.
 

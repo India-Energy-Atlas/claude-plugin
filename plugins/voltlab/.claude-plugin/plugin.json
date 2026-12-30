@@ -1,7 +1,7 @@
 {
   "name": "voltlab",
-  "version": "1.0.0",
-  "description": "Simulate power electronics, compare switching grids and screen EV drives, rack supplies and CTUIL tests. Requires a Growth or paid Enterprise Atlas key.",
+  "version": "1.0.1",
+  "description": "Simulate power electronics with VoltLab. Inspect inverter waveforms, sweep DC/DC converter loads and screen CTUIL cases. Requires India Energy Atlas Analyst or above.",
   "author": {
     "name": "India Energy Atlas Private Limited",
     "email": "hello@energymap.in",
@@ -12,6 +12,9 @@
   "license": "Apache-2.0",
   "keywords": [
     "power-electronics",
+    "dc-dc",
+    "waveform",
+    "parameter-sweep",
     "simulation",
     "switching",
     "converter",
@@ -25,7 +28,7 @@
     "atlas_key": {
       "type": "string",
       "title": "Atlas API key",
-      "description": "Create a dedicated Growth or Enterprise key in Atlas settings. Use this masked field only.",
+      "description": "Create a dedicated key in Atlas settings with VoltLab access. Use this masked field only.",
       "required": true,
       "sensitive": true
     }
